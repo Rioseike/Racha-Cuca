@@ -4,32 +4,72 @@
 using namespace std;
 
 int main() {
-    for (int n = 4; n <= 6; n++) {
-        int erros = 0;
-        for (int semente = 1; semente <= 100; semente++) {
-            Tabuleiro t(n);
-            t.embaralhar(300, semente);
+    //le o N e valida
+    int n;
+    cout << "Digite N (2 a 6): ";
+    cin >> n;
 
-            vector<char> solucao = resolverCamadas(t);
-
-            Tabuleiro copia = t;
-            for (int i = 0; i < solucao.size(); i++) {
-                copia.mover(solucao[i]);
-            }
-
-            bool ok = true;
-            for (int r = 0; r <= n - 4; r++) {
-                for (int c = 0; c < n; c++) {
-                    if (copia.getPeca(r, c) != r * n + c + 1) {
-                        ok = false;
-                    }
-                }
-            }
-            if (!ok) {
-                erros++;
-            }
-        }
-        cout << "N = " << n << ": " << erros << " erros em 100" << endl;
+    if (cin.fail() || !nValido(n)) {
+        cout << "N invalido!" << endl;
+        return 1;
     }
+
+    //ler a seed 
+    int semente;
+    cout << "Digite a semente (um numero inteiro): ";
+    cin >> semente;
+
+    if (cin.fail()) {
+        cout << "Semente invalida!" << endl;
+        return 1;
+    }
+
+    //calcular quantos passos embaralhar
+    int passos = 0;
+    if (n<=5)
+    {
+     passos =  n * n;
+    }
+
+    if (n==6)
+    {
+     passos =  n * n + 20;
+    }
+
+    
+
+    //criar e embaralhar o tabuleiro
+    Tabuleiro t(n);
+    t.embaralhar(passos, semente);
+
+    cout << endl << "Tabuleiro embaralhado:" << endl;
+    t.imprimir();
+
+    //conferir se o tabuleiro está válido
+    if (!t.pecasValidas()) {
+        cout << "Erro: tabuleiro com pecas repetidas ou faltando!" << endl;
+        return 1;
+    }
+
+    //resolver
+    cout << endl << "Calculando a solucao..." << endl;
+    vector<char> solucao = resolverQualquer(t);
+
+    cout << "Solucao com " << solucao.size() << " movimentos:" << endl;
+    for (size_t i = 0; i < solucao.size(); i++) {
+        cout << solucao[i] << " ";
+    }
+    cout << endl;
+
+    //mostrar a solução passo a passo
+    for (size_t i = 0; i < solucao.size(); i++) {
+        t.mover(solucao[i]);
+        cout << endl << "Passo " << i + 1 << " (" << solucao[i] << "):" << endl;
+        t.imprimir();
+    }
+
+    //conferir o resultado
+    cout << endl << "Resolvido? " << (t.estaResolvido() ? "sim" : "nao") << endl;
+
     return 0;
 }

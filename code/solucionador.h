@@ -42,4 +42,9 @@ void levarPecaVertical(Tabuleiro& t, int peca, int alvoL, int alvoC, vector<vect
 
 void arrumarColuna(Tabuleiro& t, int c, vector<vector<bool>>& bloqueada, vector<char>& solucao);
 
+//essa ultima função vai resolver o 3x3 que ficou no canto do tabuleiro
+void resolverCanto(Tabuleiro& t, vector<char>& solucao);
+
+vector<char> resolverQualquer(const Tabuleiro& inicial);
+
 #endif

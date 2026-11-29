@@ -77,19 +77,6 @@ vector<char> resolver(const Tabuleiro& inicial) {
                     reverse(caminho.begin(), caminho.end());
                     return caminho;
                 }
-
-                fila.push(vizinho);
-
-                if (vizinho.estaResolvido()) {
-                    string atualChave = chave;
-                    while (caderno[atualChave].pai != "") {
-                        caminho.push_back(caderno[atualChave].movimento);
-                        atualChave = caderno[atualChave].pai;
-                    }
-
-                    reverse(caminho.begin(), caminho.end());
-                    return caminho;
-                }
             }
         }
     return caminho;
@@ -395,6 +382,7 @@ vector<char> resolverCamadas(const Tabuleiro& inicial) {
     for (int c = 0; c <= n - 4; c++) {
         arrumarColuna(t, c, bloqueada, solucao);
     }
+    resolverCanto(t, solucao);
 
     return solucao;
 }
@@ -494,4 +482,117 @@ void arrumarColuna(Tabuleiro& t, int c, vector<vector<bool>>& bloqueada,
     // 7. trava a coluna e libera a casa auxiliar
     bloqueada[n - 2][c + 1] = false;
     bloqueada[n - 1][c] = true;
+}
+
+//a ultima função vai resolver o 3x3 igual faziamos antes
+void resolverCanto(Tabuleiro& t, vector<char>& solucao) {
+    int n = t.getN();
+
+    //copia os 9 números do canto para uma string
+    string inicio = "";
+    for (int i = n - 3; i < n; i++) {
+        for (int j = n - 3; j < n; j++) {
+            inicio = inicio + char(t.getPeca(i, j));
+        }
+    }
+
+    //monta o estado final com números em ordem crescente e o vazio por ultimo
+    vector<int> ordem;
+    for (int k = 0; k < 9; k++) {
+        ordem.push_back(inicio[k]);
+    }
+    sort(ordem.begin(), ordem.end());
+    ordem.erase(ordem.begin());
+    ordem.push_back(0);
+
+    string meta = "";
+    for (int k = 0; k < 9; k++) {
+        meta = meta + char(ordem[k]);
+    }
+
+    //se o canto ja ta arrumado nn precisa fazer nada
+    if (inicio == meta) {
+        return;
+    }
+
+    //mesma ideia do BFS la de cima, só que agora dentro do 3x3
+    //a chave é o texto do canto, e guardamos o pai e o movimento q usamos pra chegar nele
+    unordered_map<string, pair<string, char>> veioDe;
+    queue<string> fila;
+
+    //o inicio é a raiz, então nn tem pai nem movimento
+    veioDe[inicio] = make_pair(string(""), ' ');
+    fila.push(inicio);
+
+    char letras[4] = {'C', 'B', 'E', 'D'};
+    int difL[4] = {-1, 1, 0, 0};
+    int difC[4] = {0, 0, -1, 1};
+    bool achou = false;
+
+    //enquanto tiver coisa na fila e nn achou a meta, continua
+    while (!fila.empty() && !achou) {
+        string atual = fila.front();
+        fila.pop();
+
+        //procura o vazio (o numero 0) dentro do 3x3
+        int pos = atual.find(char(0));
+        int l = pos / 3;
+        int c = pos % 3;
+
+        //testa as 4 direções do vazio
+        for (int k = 0; k < 4; k++) {
+            int nl = l + difL[k];
+            int nc = c + difC[k];
+
+            //se sair do 3x3 pula essa direção
+            if (nl < 0 || nl >= 3 || nc < 0 || nc >= 3) {
+                continue;
+            }
+
+            //copia o estado e troca o vazio com a peça do lado
+            string vizinho = atual;
+            swap(vizinho[pos], vizinho[nl * 3 + nc]);
+
+            //se ja passou por esse estado nn volta nele
+            if (veioDe.count(vizinho) > 0) {
+                continue;
+            }
+
+            //anota de onde veio e coloca na fila pra verificar depois
+            veioDe[vizinho] = make_pair(atual, letras[k]);
+            fila.push(vizinho);
+
+            //se chegou no estado final, pode parar
+            if (vizinho == meta) {
+                achou = true;
+                break;
+            }
+        }
+    }
+
+    //se nn achou nada (nn deveria acontecer) so sai da função
+    if (!achou) {
+        return;
+    }
+
+    //volta pelos pais da meta até o inicio pra montar o caminho
+    vector<char> caminho;
+    string cur = meta;
+    while (cur != inicio) {
+        caminho.push_back(veioDe[cur].second);
+        cur = veioDe[cur].first;
+    }
+
+    //o caminho ta de trás pra frente, então inverte
+    reverse(caminho.begin(), caminho.end());
+
+    //faz os movimentos no tabuleiro de verdade e salva na solução
+    executar(t, caminho, solucao);
+}
+
+vector<char> resolverQualquer(const Tabuleiro& inicial) {
+    if (inicial.getN() <= 3) {
+        return resolver(inicial);
+    }
+    return resolverCamadas(inicial);
 }

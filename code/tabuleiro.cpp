@@ -126,7 +126,7 @@ bool Tabuleiro::mover(char direcao) {
 
 void Tabuleiro::embaralhar(int passos, int semente) {
     //escolhe a seed dos numeros sortidos
-    srand(semente);
+    mt19937 gerador(semente);
     char ultima = ' ';
 
     // distribui os numeros, limitados ao resto da divisão
@@ -134,7 +134,7 @@ void Tabuleiro::embaralhar(int passos, int semente) {
         bool moveu = false;
 
         while (!moveu) {
-            int sorteio = rand() % 4;
+            int sorteio = gerador() % 4;
             char direcao = 'C';
 
             if (sorteio == 1) {
