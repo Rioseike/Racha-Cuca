@@ -26,7 +26,11 @@ int main() {
 
     //calcular quantos passos embaralhar
     int passos = 0;
-    if (n<=5)
+    if (n < 4)
+    {
+     passos = 4 * n * n;
+    }
+    if (4 <= n < 5)
     {
      passos =  n * n;
     }
