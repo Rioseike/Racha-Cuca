@@ -4,8 +4,8 @@
 using namespace std;
 
 int main() {
-    Tabuleiro t(3);
-    t.embaralhar(20, 42);
+    Tabuleiro t(4);
+    t.embaralhar(20, 7);
     t.imprimir();
 
     vector<char> solucao = resolver(t);
@@ -22,4 +22,4 @@ int main() {
     }
     cout << "Resolvido? " << (t.estaResolvido() ? "sim" : "nao") << endl;
     return 0;
-}
+}   
