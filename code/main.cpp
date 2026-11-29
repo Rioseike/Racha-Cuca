@@ -21,5 +21,10 @@ int main() {
         t.mover(solucao[i]);
     }
     cout << "Resolvido? " << (t.estaResolvido() ? "sim" : "nao") << endl;
+
+    cout << "Manhattan: " << manhattan(t) << endl;
+    
+    
+    
     return 0;
 }   

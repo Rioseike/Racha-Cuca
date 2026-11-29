@@ -95,3 +95,45 @@ vector<char> resolver(const Tabuleiro& inicial) {
     return caminho;
 }
 
+//Vai calcular qual a distancia de uma peça ate sua posição correta
+int manhattan(const Tabuleiro& t) {
+    //pega o tamanho do tabuleiro
+    int n = t.getN();
+    int soma = 0;
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            //pega o numero que esta na casa (i,j)
+            int peca = t.getPeca(i, j);
+
+            //ignora se a peça for o espaço vazio
+            if (peca == 0) {
+                continue;
+            }
+
+            // calcula onde cada peça deveria estar
+            int linhaCerta = (peca - 1) / n;
+            int colunaCerta = (peca - 1) % n;
+
+            //diferença de onde a peça esta na linha com onde ela deveria estar
+            int difLinha = i - linhaCerta;
+            //se for negativo, fica positivo
+            if (difLinha < 0) {
+                difLinha = -difLinha;
+            }
+
+            //diferença de onde a peça esta na coluna com onde ela deveria estar
+            int difColuna = j - colunaCerta;
+            //se for negativo, fica positivo
+            if (difColuna < 0) {
+                difColuna = -difColuna;
+            }
+
+            //soma a distancia da peça
+            soma = soma + difLinha + difColuna;
+        }
+    }
+
+    return soma;
+}
+

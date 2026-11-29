@@ -14,4 +14,7 @@ struct No {
 //devolve os movimentos                   nn deixa mexer no tabuleiro
 vector<char> resolver(const Tabuleiro& inicial);
 
+//calcula a diferença de onde a peça esta para onde ela deveria estar
+int manhattan(const Tabuleiro& t);
+
 #endif
