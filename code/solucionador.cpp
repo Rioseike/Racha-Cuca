@@ -96,7 +96,7 @@ vector<char> resolver(const Tabuleiro& inicial) {
 }
 
 //Vai calcular qual a distancia de uma peça ate sua posição correta
-int manhattan(const Tabuleiro& t) {
+/* int manhattan(const Tabuleiro& t) {
     //pega o tamanho do tabuleiro
     int n = t.getN();
     int soma = 0;
@@ -135,5 +135,7 @@ int manhattan(const Tabuleiro& t) {
     }
 
     return soma;
-}
+}*/
+
+
 

@@ -4,8 +4,21 @@
 using namespace std;
 
 int main() {
-    Tabuleiro t(4);
+    
+    int n;
+    cout << "Digite N (2 a 6): ";
+    cin >> n;
+
+    if (cin.fail() || !nValido(n)) {
+        cout << "N invalido!" << endl;
+        return 1;
+    }
+
+    Tabuleiro t(n);
     t.embaralhar(20, 7);
+
+    cout << "Pecas validas? " << (t.pecasValidas() ? "sim" : "nao") << endl;
+
     t.imprimir();
 
     vector<char> solucao = resolver(t);
@@ -21,9 +34,6 @@ int main() {
         t.mover(solucao[i]);
     }
     cout << "Resolvido? " << (t.estaResolvido() ? "sim" : "nao") << endl;
-
-    cout << "Manhattan: " << manhattan(t) << endl;
-    
     
     
     return 0;

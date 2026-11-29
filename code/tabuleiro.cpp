@@ -184,3 +184,33 @@ string Tabuleiro::paraTexto() const {
     }
     return texto;
 }
+
+//verifica se o tabuleiro esta em escala entre 2 e 6
+bool nValido(int n) {
+    return n >= 2 && n <= 6;
+}
+
+//Verificar se todas as peças, exceto a retirada, aparecem exatamente uma vez e se há apenas um espaço vazio.
+bool Tabuleiro::pecasValidas() const {
+    vector<int> contagem(n * n, 0);
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            int peca = casas[i][j];
+            //if para ver se a posiçao existe 
+            if (peca < 0 || peca >= n * n) {
+                return false;
+            }
+            //cada peça soma 1 na psoição correspondente 
+            contagem[peca]++;
+        }
+    }
+
+    //verifica se aparecem apenas uma vez, sem repetição 
+    for (int k = 0; k < n * n; k++) {
+        if (contagem[k] != 1) {
+            return false;
+        }
+    }
+    return true;
+}

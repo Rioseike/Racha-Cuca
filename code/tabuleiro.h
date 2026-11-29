@@ -5,6 +5,9 @@
 #include <string>
 using namespace std;
 
+//verifica se o valor da escala é permitido
+bool nValido(int n);
+
 class Tabuleiro {
 public:
     Tabuleiro(int n);
@@ -21,6 +24,8 @@ public:
     bool mover(char direcao);
 
     void embaralhar(int passos, int semente);
+
+    bool pecasValidas() const;
 
     string paraTexto() const;
 
