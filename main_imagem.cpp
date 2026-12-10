@@ -52,7 +52,7 @@ int main() {
         }
         cout << erro << endl;
     }
-
+//calcula os passo
     int passos = n * n;
     if (n == 6) {
         passos = n * n + 20;

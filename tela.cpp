@@ -4,7 +4,7 @@
 #include <string>
 using namespace std;
 
-//movimento que desfaz o outro, usado para voltar um passo
+//movimento que desfaz o outro, pra voltar um passo
 static char direcaoOposta(char direcao) {
     if (direcao == 'C') {
         return 'B';

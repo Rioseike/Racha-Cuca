@@ -13,7 +13,7 @@ bool Imagem::carregar(const string& caminho, int n, string& erro) {
 
     sf::Image original;
     if (!original.loadFromFile(caminho)) {
-        erro = "O arquivo nao e uma imagem suportada (use PNG, JPG ou BMP).";
+        erro = "O arquivo nao e uma imagem suportada (use PNG ou JPG)";
         return false;
     }
 
