@@ -14,6 +14,16 @@ Trabalho feito em dupla para a disciplina de Algoritmos e Estruturas de Dados (U
 - Corta qualquer imagem PNG, JPG ou BMP em peças.
 - Calcula a solução e a mostra numa janela, passo a passo ou em animação.
 
+## Jogar sem compilar (Windows)
+
+Não precisa instalar nada:
+
+1. Baixe o [RachaCuca-v1.0-Windows.zip](https://github.com/Rioseike/Racha-Cuca/releases/download/v1.0/RachaCuca-v1.0-Windows.zip)
+2. Clique com o botão direito no arquivo e escolha **Extrair tudo**
+3. Dê dois cliques em `JOGAR.bat`
+
+Todas as versões ficam na página de [Releases](https://github.com/Rioseike/Racha-Cuca/releases). Se o Windows avisar "O Windows protegeu seu computador", clique em **Mais informações** e depois em **Executar assim mesmo**.
+
 ## Como a solução é calculada
 
 O programa escolhe o método pelo tamanho do tabuleiro:
