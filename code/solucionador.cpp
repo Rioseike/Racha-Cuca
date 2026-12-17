@@ -433,7 +433,7 @@ void arrumarColuna(Tabuleiro& t, int c, vector<vector<bool>>& bloqueada,
     int a = (n - 2) * n + c + 1;
     int b = (n - 1) * n + c + 1;
 
-    // 2. se as duas já estão certas, só trava e termina
+    // se as duas já estão certas, só trava e termina
     int la, ca, lb, cb;
     acharPeca(t, a, la, ca);
     acharPeca(t, b, lb, cb);
@@ -443,18 +443,18 @@ void arrumarColuna(Tabuleiro& t, int c, vector<vector<bool>>& bloqueada,
         return;
     }
 
-    // 3. leva a b para o lugar da a
+    //leva a b para o lugar da a
     levarPecaVertical(t, b, n - 2, c, bloqueada, solucao);
     bloqueada[n - 2][c] = true;
 
-    // 4. se a a ficou presa no canto de baixo, empurra para a direita
+    // se a a ficou presa no canto de baixo, empurra para a direita
     int l, cc;
     acharPeca(t, a, l, cc);
     if (l == n - 1 && cc == c) {
         empurrarPeca(t, l, cc, 'D', bloqueada, solucao);
     }
 
-    // 5. procura a "a" de novo e trata o caso do vazio preso
+    // procura a "a" de novo 
     acharPeca(t, a, l, cc);
     if (l == n - 1 && cc == c + 1 &&
         t.getLinhaVazio() == n - 1 && t.getColunaVazio() == c) {
